@@ -1,0 +1,103 @@
+﻿@model EmployeeMVCPro.Models.Login
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Employee Login</title>
+
+    <style>
+        .title
+        {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: black;
+        
+        }
+        .login-card
+        {
+            margin: auto;
+            margin-top: 100px;
+            width: 350px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        input
+        {
+            margin:10px;
+            width: 100%;
+            padding: 5px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+        }
+        .login-btn
+        {
+            width: 99%;
+            padding: 5px;
+            margin: 15px;
+            background-color:limegreen;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor:pointer;
+        }
+        .error
+        {
+            text-align: center;
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <div class="title">Employee Login</div>
+
+        <form asp-action="Login" method="post">
+
+            
+            <div>
+                <label>Username</label>
+                <input asp-for="UserName" class="input-box" />
+                <span asp-validation-for="UserName" class="error"></span>
+            </div>
+
+            <div>
+                <label>Password</label>
+                <input asp-for="Password" type="password" class="input-box" />
+                <span asp-validation-for="Password" class="error"></span>
+            </div>
+
+            
+            <div>
+                <button type="submit" class="login-btn">Login</button>
+            </div>
+
+            <!-- Error Message -->
+            <div class="center error">
+                @ViewBag.msg
+            </div>
+
+            <!-- Register Link -->
+            <div class="center register-link">
+                <a asp-action="Register">New Employee? Register</a>
+            </div>
+
+        </form>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+   
+
+</body>
+</html>

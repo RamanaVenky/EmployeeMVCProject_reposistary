@@ -1,0 +1,154 @@
+﻿@model EmployeeMVCPro.Models.Employee
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Register Employee</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            width: 40%;
+            padding: 20px;
+            margin: auto;
+            margin-top: 50px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        input {
+            margin: 10px 0;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+        }
+
+        .btn {
+            width: 150px;
+            display: block;
+            margin: 20px auto;
+            padding: 10px;
+            background-color: limegreen;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+            .btn:hover {
+                background-color: green;
+            }
+
+        .radio-group 
+        {
+            display: flex;
+            gap: 25px;
+            margin: 10px 0;
+        }
+
+        .radio-item 
+        {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .radio-item input 
+        {
+            width: auto;
+            margin: 0;
+        }
+
+        .text-danger 
+        {
+            color: red;
+            font-size: 14px;
+        }
+
+        .divider 
+        {
+            margin: 20px 0;
+            border-top: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h2 style="text-align:center;">Register Employee</h2>
+
+        <form asp-action="Register" method="post">
+
+            <div>
+                <input asp-for="EmpName" placeholder="Employee Name" />
+                <span asp-validation-for="EmpName" class="text-danger"></span>
+            </div>
+
+            <div>
+                <input asp-for="Age" placeholder="Age" />
+                <span asp-validation-for="Age" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label>Gender</label>
+
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" asp-for="Gender" value="Male" /> Male
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" asp-for="Gender" value="Female" /> Female
+                    </label>
+
+                    <label class="radio-item">
+                        <input type="radio" asp-for="Gender" value="Other" /> Other
+                    </label>
+                </div>
+
+                <span asp-validation-for="Gender" class="text-danger"></span>
+            </div>
+
+            <div>
+                <input asp-for="Salary" placeholder="Salary" />
+                <span asp-validation-for="Salary" class="text-danger"></span>
+            </div>
+
+            <div>
+                <input asp-for="Department" placeholder="Department" />
+                <span asp-validation-for="Department" class="text-danger"></span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div>
+                <input asp-for="UserName" placeholder="Username" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+
+            <div>
+                <input asp-for="Password" type="password" placeholder="Password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn">Register</button>
+
+        </form>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+
+</body>
+</html>

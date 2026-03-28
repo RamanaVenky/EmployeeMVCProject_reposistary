@@ -1,0 +1,59 @@
+﻿@model List<EmployeeMVCPro.Models.Employee>
+
+<div class="container mt-5">
+
+    @if (TempData["msg"] != null)
+    {
+        <script>alert('@TempData["msg"]');</script>
+    }
+
+    <div class="card shadow p-4">
+
+        <h3 class="mb-3">Employee Dashboard</h3>
+
+       
+        <div class="mb-3">
+
+            <a asp-controller="Account" asp-action="Register" class="btn btn-success btn-lg me-2">Add Employee</a>
+            <a asp-action="Search" class="btn btn-primary btn-lg me-2">Search</a>
+            <a asp-action="DeleteAll" onclick="return confirm('Delete All Employees?')"class="btn btn-danger btn-lg">Delete All</a>
+        </div>
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Salary</th>
+                    <th>Department</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var e in Model)
+                {
+                    <tr>
+                        <td>@e.EmpId</td>
+                        <td>@e.EmpName</td>
+                        <td>@e.Age</td>
+                        <td>@e.Gender</td>
+                        <td>@e.Salary</td>
+                        <td>@e.Department</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@e.EmpId" class="btn btn-warning btn-sm me-1">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@e.EmpId" class="btn btn-danger btn-sm" onclick="return confirm('Delete this employee?')">Delete</a>
+
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
